@@ -1,0 +1,91 @@
+import type { Category, MenuItem } from "./types";
+
+export const CATEGORIES: { id: Category; label: string }[] = [
+  { id: "rice", label: "Rice Bowls" },
+  { id: "noodles", label: "Noodles" },
+  { id: "street", label: "Street Eats" },
+  { id: "inumin", label: "Inumin" },
+];
+
+export const MENU: MenuItem[] = [
+  {
+    id: 1,
+    no: "01",
+    cat: "rice",
+    name: "Bagnet Bibimbap Bowl",
+    desc: "Crispy Ilocos bagnet over sinangag, kimchi, fried egg, gochujang-banana ketchup glaze.",
+    price: 165,
+  },
+  {
+    id: 2,
+    no: "02",
+    cat: "rice",
+    name: "Sisig Burrito Bowl",
+    desc: "Sizzling pork sisig, garlic rice, pico de mayo, calamansi crema.",
+    price: 150,
+  },
+  {
+    id: 3,
+    no: "03",
+    cat: "rice",
+    name: "Tocino Katsu Don",
+    desc: "Sweet tocino breaded katsu-style, tonkatsu-adobo sauce, sinangag, sesame.",
+    price: 140,
+  },
+  {
+    id: 4,
+    no: "04",
+    cat: "noodles",
+    name: "Adobo Ramen",
+    desc: "Pork adobo braise reworked as ramen broth, chashu, soft egg, scallions.",
+    price: 175,
+  },
+  {
+    id: 5,
+    no: "05",
+    cat: "noodles",
+    name: "Pancit Canton Carbonara",
+    desc: "Wok-fried canton noodles finished in a calamansi-parmesan cream.",
+    price: 130,
+  },
+  {
+    id: 6,
+    no: "06",
+    cat: "street",
+    name: "Sisig Quesadilla",
+    desc: "Loaded pork sisig, mozzarella, toasted tortilla, spiced vinegar dip.",
+    price: 110,
+  },
+  {
+    id: 7,
+    no: "07",
+    cat: "street",
+    name: "Ube Cheese Pandesal",
+    desc: "Warm pandesal split and stuffed with ube halaya and cheese.",
+    price: 60,
+  },
+  {
+    id: 8,
+    no: "08",
+    cat: "street",
+    name: "Kwek-Kwek Nachos",
+    desc: "Orange-battered quail eggs over tortilla chips, cheese sauce, sawsawan drizzle.",
+    price: 95,
+  },
+  {
+    id: 9,
+    no: "09",
+    cat: "inumin",
+    name: "Calamansi Yakult Soda",
+    desc: "Calamansi, yakult, soda, crushed ice.",
+    price: 55,
+  },
+  {
+    id: 10,
+    no: "10",
+    cat: "inumin",
+    name: "Buko Pandan Shake",
+    desc: "Young coconut, pandan, cream, gulaman bits.",
+    price: 65,
+  },
+];
