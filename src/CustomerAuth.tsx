@@ -49,14 +49,17 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
   const handleResend = async () => {
     if (!email) return;
     setError("");
+    setInfo("");
+    setLoading(true);
     const { error: resendError } = await supabase.auth.resend({
       type: "signup",
       email: email.trim(),
     });
+    setLoading(false);
     if (resendError) {
       setError(resendError.message);
     } else {
-      setInfo("Verification email re-sent. Check your inbox (and spam folder).");
+      setInfo("Confirmation link requested. Check your inbox and spam folder; Supabase may take a moment to deliver it.");
     }
   };
 
@@ -117,7 +120,7 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
     if (data.user && !data.session) {
       // Email confirmation is required before a session is issued.
       setInfo(
-        `We sent a verification link to ${email.trim()}. Confirm your email, then log in below.`
+        `Supabase uses a confirmation link (not a numeric code) for this signup. Check ${email.trim()} and its spam folder, then follow the link to finish creating your account.`
       );
       switchModeKeepEmail();
       return;
@@ -225,7 +228,16 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
                   )}
                 </p>
               )}
-              {info && <p className="fw-auth-info">{info}</p>}
+              {info && (
+                <div className="fw-auth-info">
+                  <p>{info}</p>
+                  {info.includes("confirmation link") && (
+                    <button type="button" className="fw-auth-link" onClick={handleResend} disabled={loading}>
+                      {loading ? "Requesting..." : "Resend confirmation email"}
+                    </button>
+                  )}
+                </div>
+              )}
 
               <button type="submit" disabled={loading} className="fw-btn fw-btn-primary fw-full">
                 {loading ? "Logging in\u2026" : "Log in"}
