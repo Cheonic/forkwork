@@ -9,6 +9,7 @@ import Landing from "./Landing";
 import CustomerAuth from "./CustomerAuth";
 import Dashboard from "./Dashboard";
 import ResetPassword from "./ResetPassword";
+import { MENU } from "./menuData";
 
 // --- DB row <-> app type mappers (Postgres uses snake_case columns) ---
 
@@ -185,8 +186,7 @@ function App() {
       ]);
       if (cancelled) return;
 
-      const firstError =
-        menuRes.error || staffRes.error || ordersRes.error || reviewsRes.error || storeRes.error;
+      const firstError = staffRes.error || ordersRes.error || reviewsRes.error || storeRes.error;
       if (firstError) {
         setLoadError(
           "Couldn't reach the database. Check that .env.local has your Supabase URL/key, " +
@@ -194,7 +194,12 @@ function App() {
         );
       }
 
-      if (menuRes.data) setMenuItems(menuRes.data.map(mapMenuItemRow));
+      if (menuRes.data?.length) {
+        setMenuItems(menuRes.data.map(mapMenuItemRow));
+      } else {
+        // Keep the portfolio menu visible when the connected demo database is empty.
+        setMenuItems(MENU.map((item) => ({ ...item, id: -item.id })));
+      }
       if (staffRes.data) {
         const staff = staffRes.data.map(mapStaffRow);
         setStaffUsers(staff);

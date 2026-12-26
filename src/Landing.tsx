@@ -63,11 +63,11 @@ const CATEGORY_ACCENT: Record<Category, string> = {
       <section className="fw-hero fw-marketing-hero">
         <div className="fw-hero-inner">
           <div className="fw-hero-copy-block">
-            <div className="fw-eyebrow"><span className="fw-eyebrow-dot" /> Kanto-style fusion, cooked fresh</div>
+            <div className="fw-eyebrow"><span className="fw-eyebrow-dot" /> Japanese kanto menu concept</div>
             <h1 className="fw-h1">GOOD FOOD.<br /><span>GOOD MOOD.</span></h1>
             <p className="fw-hero-copy">
-              Filipino comfort food with a little twist. From sizzling sisig to
-              cozy pancit, your next favorite is made fresh right here.
+              A portfolio concept inspired by Japan's lively neighborhood food
+              stalls: comforting rice bowls, noodles, and street-side bites.
             </p>
             <div className="fw-hero-actions">
               <a href="#teaser" className="fw-btn fw-btn-primary">Explore the menu</a>
@@ -117,6 +117,10 @@ const CATEGORY_ACCENT: Record<Category, string> = {
             </div>
           ))}
         </div>
+
+        <p className="fw-photo-credit">
+          Sample food photography via <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a> and <a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a>.
+        </p>
 
         <div className="fw-landing-cta">
           <p className="fw-landing-cta-copy">Hungry yet? Create an account to start ordering.</p>

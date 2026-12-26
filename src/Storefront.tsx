@@ -544,11 +544,11 @@ function Storefront({
       <section className="fw-hero fw-marketing-hero">
         <div className="fw-hero-inner">
           <div className="fw-hero-copy-block">
-            <div className="fw-eyebrow"><span className="fw-eyebrow-dot" /> Kanto-style fusion, cooked fresh</div>
+            <div className="fw-eyebrow"><span className="fw-eyebrow-dot" /> Japanese kanto menu concept</div>
             <h1 className="fw-h1">GOOD FOOD.<br /><span>GOOD MOOD.</span></h1>
             <p className="fw-hero-copy">
-              Filipino comfort food with a little twist. From sizzling sisig to
-              cozy pancit, your next favorite is made fresh right here.
+              A portfolio concept inspired by Japan's lively neighborhood food
+              stalls: comforting rice bowls, noodles, and street-side bites.
             </p>
             <div className="fw-hero-actions">
               <a href="#menu" className="fw-btn fw-btn-primary">Explore the menu</a>
@@ -559,6 +559,10 @@ function Storefront({
           <HeroShowcase item={featuredItem} />
         </div>
       </section>
+
+      <div className="fw-demo-note" role="status">
+        Portfolio demo — orders are for demonstration and will not be prepared or delivered.
+      </div>
 
       {/* MENU */}
       <section id="menu" className="fw-menu">
@@ -631,6 +635,9 @@ function Storefront({
             ))
           )}
         </div>
+        <p className="fw-photo-credit">
+          Sample food photography via <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a> and <a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a>.
+        </p>
       </section>
 
       {/* FOOTER */}
@@ -639,25 +646,25 @@ function Storefront({
           <div>
             <MapPinIcon size={20} color="#E8A93B" />
             <p className="fw-footer-text">
-              Unit 4, Kanto Food Row
+              Japanese kanto menu concept
               <br />
-              Dammam Street corner, Poblacion
+              Forkwork portfolio project
             </p>
           </div>
           <div>
             <ClockIcon size={20} color="#E8A93B" />
             <p className="fw-footer-text">
-              Tue&ndash;Sun, 11:00 AM&ndash;9:00 PM
+              Ordering flow prototype
               <br />
-              Closed Mondays
+              No live store operations
             </p>
           </div>
           <div>
             <PhoneIcon size={20} color="#E8A93B" />
             <p className="fw-footer-text">
-              0917 123 4567
+              Built with React and Supabase
               <br />
-              Pickup &amp; delivery
+              Sample menu photography
             </p>
           </div>
         </div>
