@@ -40,7 +40,6 @@ function dayKey(iso: string) {
 
 function AnalyticsPanel({ orders }: AnalyticsPanelProps) {
   const {
-    days,
     todayRevenue,
     todayOrderCount,
     weekRevenue,

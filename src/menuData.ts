@@ -17,6 +17,7 @@ export const MENU: MenuItem[] = [
     price: 165,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 2,
@@ -27,6 +28,7 @@ export const MENU: MenuItem[] = [
     price: 150,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 3,
@@ -37,6 +39,7 @@ export const MENU: MenuItem[] = [
     price: 140,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 4,
@@ -47,6 +50,7 @@ export const MENU: MenuItem[] = [
     price: 175,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 5,
@@ -57,6 +61,7 @@ export const MENU: MenuItem[] = [
     price: 130,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 6,
@@ -67,6 +72,7 @@ export const MENU: MenuItem[] = [
     price: 110,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 7,
@@ -77,6 +83,7 @@ export const MENU: MenuItem[] = [
     price: 60,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 8,
@@ -87,6 +94,7 @@ export const MENU: MenuItem[] = [
     price: 95,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 9,
@@ -97,6 +105,7 @@ export const MENU: MenuItem[] = [
     price: 55,
     inStock: true,
     lowStock: false,
+    image: null,
   },
   {
     id: 10,
@@ -107,5 +116,6 @@ export const MENU: MenuItem[] = [
     price: 65,
     inStock: true,
     lowStock: false,
+    image: null,
   },
 ];

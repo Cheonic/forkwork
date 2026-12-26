@@ -89,9 +89,9 @@ const CATEGORY_ACCENT: Record<Category, string> = {
         <div className="fw-landing-grid">
           {teaser.map((item) => (
             <div key={item.id} className={`fw-landing-card fw-landing-card-${item.cat}`}>
-              {item.imageUrl ? (
+              {item.image ? (
                 <img
-                  src={item.imageUrl}
+                  src={item.image}
                   alt={item.name}
                   className="fw-landing-card-img"
                   loading="lazy"

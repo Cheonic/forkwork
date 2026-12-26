@@ -227,7 +227,11 @@ function Storefront({
     }
 
     if (seen.paymentStatus !== myOrder.paymentStatus) {
-      lastSeenRef.current = { ...lastSeenRef.current, paymentStatus: myOrder.paymentStatus };
+      lastSeenRef.current = {
+        id: myOrder.id,
+        status: myOrder.status,
+        paymentStatus: myOrder.paymentStatus,
+      };
       if (myOrder.paymentStatus === "Paid") {
         notify(
           "Payment confirmed",

@@ -97,7 +97,15 @@ function MenuPanel({ menuItems, onAdd, onUpdate, onToggleStock, onToggleLowStock
         image: draft.image,
       });
     } else {
-      onAdd({ name: draft.name, desc: draft.desc, price, cat: draft.cat, image: draft.image });
+      onAdd({
+        name: draft.name,
+        desc: draft.desc,
+        price,
+        cat: draft.cat,
+        image: draft.image,
+        inStock: true,
+        lowStock: false,
+      });
     }
     closeForm();
   };
