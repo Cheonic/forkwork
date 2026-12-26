@@ -71,7 +71,10 @@ function Dashboard(props: DashboardProps) {
   return (
     <div className="fw-page">
       <header className="fw-nav fw-dash-nav">
-        <div className="fw-logo">FORKWORK</div>
+        <div className="fw-brand-lockup">
+          <span className="fw-brand-mark" aria-hidden="true">F</span>
+          <span className="fw-brand-copy"><span className="fw-logo">FORKWORK</span><small>FUSION KITCHEN</small></span>
+        </div>
         <button
           className={`fw-store-toggle${props.storeSettings.isOpen ? " fw-store-toggle-open" : " fw-store-toggle-closed"}`}
           onClick={() => {

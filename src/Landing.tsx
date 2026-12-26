@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { CATEGORIES } from "./menuData";
 import { StarIcon } from "./icons";
 import type { Category, MenuItem } from "./types";
+import HeroShowcase from "./HeroShowcase";
 
 interface LandingProps {
   menuItems: MenuItem[];
@@ -24,6 +25,7 @@ const CATEGORY_ACCENT: Record<Category, string> = {
   const teaser = CATEGORIES.flatMap((c) =>
     (menuItems ?? []).filter((m) => m.cat === c.id && m.inStock).slice(0, 2)
   );
+  const featuredItem = menuItems.find((item) => item.inStock && item.image) ?? menuItems.find((item) => item.inStock);
 
   // Hidden staff/admin entry point: click the logo 3x within 600ms.
   const logoClicksRef = useRef(0);
@@ -46,7 +48,10 @@ const CATEGORY_ACCENT: Record<Category, string> = {
     <div className="fw-page fw-landing">
       {/* NAV */}
       <header className="fw-nav">
-                <div className="fw-logo" onClick={handleLogoClick}>FORKWORK</div>
+        <button type="button" className="fw-brand-lockup" onClick={handleLogoClick} aria-label="FORKWORK home">
+          <span className="fw-brand-mark" aria-hidden="true">F</span>
+          <span className="fw-brand-copy"><span className="fw-logo">FORKWORK</span><small>FUSION KITCHEN</small></span>
+        </button>
         <div className="fw-nav-actions">
           <button type="button" className="fw-btn fw-btn-primary" onClick={onGetStarted}>
             Log in / Register
@@ -55,33 +60,31 @@ const CATEGORY_ACCENT: Record<Category, string> = {
       </header>
 
       {/* HERO */}
-      <section className="fw-hero">
+      <section className="fw-hero fw-marketing-hero">
         <div className="fw-hero-inner">
-          <div className="fw-eyebrow">Kanto-style fusion, cooked fresh</div>
-          <h1 className="fw-h1">
-            THE FORKWORK
-            <br />
-            FUSION CUISINE
-          </h1>
-          <p className="fw-hero-copy">
-            Sinangag, sisig, and pancit dressed up with flavors from every corner
-            we've eaten our way through. Browse the menu below, then create an
-            account when you're ready to order.
-          </p>
-          <div className="fw-hero-actions">
-            <a href="#teaser" className="fw-btn fw-btn-primary">
-              See the menu
-            </a>
-            <button type="button" className="fw-btn fw-btn-outline" onClick={onGetStarted}>
-              Order now
-            </button>
+          <div className="fw-hero-copy-block">
+            <div className="fw-eyebrow"><span className="fw-eyebrow-dot" /> Kanto-style fusion, cooked fresh</div>
+            <h1 className="fw-h1">GOOD FOOD.<br /><span>GOOD MOOD.</span></h1>
+            <p className="fw-hero-copy">
+              Filipino comfort food with a little twist. From sizzling sisig to
+              cozy pancit, your next favorite is made fresh right here.
+            </p>
+            <div className="fw-hero-actions">
+              <a href="#teaser" className="fw-btn fw-btn-primary">Explore the menu</a>
+              <button type="button" className="fw-btn fw-btn-outline" onClick={onGetStarted}>Start an order</button>
+            </div>
+            <div className="fw-hero-proof"><span>FRESH OFF THE PAN</span><i /> <span>MADE WITH SARAP</span></div>
           </div>
+          <HeroShowcase item={featuredItem} />
         </div>
       </section>
 
       {/* MENU TEASER */}
       <section id="teaser" className="fw-landing-teaser">
-        <h2 className="fw-h2">Crowd Favorites</h2>
+        <div className="fw-section-heading">
+          <div><span className="fw-section-kicker">A little something for everyone</span><h2 className="fw-h2">Crowd favorites</h2></div>
+          <span className="fw-section-side-note">BIG FLAVOR / NO FUSS</span>
+        </div>
         <p className="fw-menu-sub">
           A taste of what's on the menu — log in or create an account to add these to your order.
         </p>
@@ -107,7 +110,7 @@ const CATEGORY_ACCENT: Record<Category, string> = {
                 <div className="fw-landing-card-footer">
                   <span className="fw-landing-card-price">₱{item.price}</span>
                   <span className="fw-landing-card-rating">
-                    <StarIcon size={12} /> New
+                    <StarIcon size={12} /> Made fresh
                   </span>
                 </div>
               </div>

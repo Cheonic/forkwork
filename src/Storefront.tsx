@@ -33,6 +33,7 @@ import {
 } from "./icons";
 import gcashQr from "./assets/gcash-qr.png";
 import { supabase } from "./supabaseClient";
+import HeroShowcase from "./HeroShowcase";
 
 const peso = (n: number) => `\u20B1${n.toFixed(0)}`;
 
@@ -336,6 +337,7 @@ function Storefront({
     0
   );
   const filtered = menuItems.filter((m) => m.cat === activeCat);
+  const featuredItem = menuItems.find((item) => item.inStock && item.image) ?? menuItems.find((item) => item.inStock);
 
   const addToCart = (id: number) =>
     setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 }));
@@ -505,7 +507,10 @@ function Storefront({
     <div className="fw-page">
       {/* NAV */}
       <header className="fw-nav">
-        <div className="fw-logo">FORKWORK</div>
+        <div className="fw-brand-lockup">
+          <span className="fw-brand-mark" aria-hidden="true">F</span>
+          <span className="fw-brand-copy"><span className="fw-logo">FORKWORK</span><small>FUSION KITCHEN</small></span>
+        </div>
         <div className="fw-nav-actions">
           <span className="fw-customer-email" title={customerEmail}>
             {customerEmail}
@@ -536,36 +541,31 @@ function Storefront({
       )}
 
       {/* HERO */}
-      <section className="fw-hero">
+      <section className="fw-hero fw-marketing-hero">
         <div className="fw-hero-inner">
-          <div className="fw-eyebrow">Kanto-style fusion, cooked fresh</div>
-          <h1 className="fw-h1">
-            THE FORKWORK
-            <br />
-            FUSION CUISINE
-          </h1>
-          <p className="fw-hero-copy">
-            Sinangag, sisig, and pancit dressed up with flavors from every corner
-            we've eaten our way through. Order ahead, skip the line, eat while
-            it's hot.
-          </p>
-          <div className="fw-hero-actions">
-            <a href="#menu" className="fw-btn fw-btn-primary">
-              Order now
-            </a>
-            <a href="#location" className="fw-btn fw-btn-outline">
-              Store hours &amp; location
-            </a>
+          <div className="fw-hero-copy-block">
+            <div className="fw-eyebrow"><span className="fw-eyebrow-dot" /> Kanto-style fusion, cooked fresh</div>
+            <h1 className="fw-h1">GOOD FOOD.<br /><span>GOOD MOOD.</span></h1>
+            <p className="fw-hero-copy">
+              Filipino comfort food with a little twist. From sizzling sisig to
+              cozy pancit, your next favorite is made fresh right here.
+            </p>
+            <div className="fw-hero-actions">
+              <a href="#menu" className="fw-btn fw-btn-primary">Explore the menu</a>
+              <a href="#location" className="fw-btn fw-btn-outline">Store hours &amp; location</a>
+            </div>
+            <div className="fw-hero-proof"><span>FRESH OFF THE PAN</span><i /> <span>MADE WITH SARAP</span></div>
           </div>
+          <HeroShowcase item={featuredItem} />
         </div>
       </section>
 
       {/* MENU */}
       <section id="menu" className="fw-menu">
-        <h2 className="fw-h2">The Menu</h2>
-        <p className="fw-menu-sub">
-          Tap a category, add what you're craving, and place your order below.
-        </p>
+        <div className="fw-section-heading">
+          <div><span className="fw-section-kicker">Fresh from our kitchen</span><h2 className="fw-h2">The menu</h2></div>
+          <p className="fw-menu-sub">Pick your cravings. We’ll handle the rest.</p>
+        </div>
 
         <div className="fw-cat-row">
           {CATEGORIES.map((c) => (
@@ -583,18 +583,15 @@ function Storefront({
           {filtered.length === 0 ? (
             <p className="fw-empty">No items in this category yet.</p>
           ) : (
-            filtered.map((item, idx) => (
+            filtered.map((item) => (
               <div
                 key={item.id}
                 className={`fw-item-row${item.inStock ? "" : " fw-item-row-oos"}`}
-                style={{
-                  borderBottom: idx < filtered.length - 1 ? "1px dashed #C9BC9E" : "none",
-                }}
               >
                 <div className="fw-item-no">{item.no}</div>
-                {item.image && (
+                {item.image ? (
                   <img src={item.image} alt={item.name} className="fw-item-photo" />
-                )}
+                ) : <div className={`fw-item-photo-placeholder fw-item-photo-${item.cat}`} aria-hidden="true"><span>{item.cat === "inumin" ? "SIP" : item.cat === "street" ? "KANTO" : item.cat === "noodles" ? "SLURP" : "SULIT"}</span></div>}
                 <div className="fw-item-body">
                   <h3 className="fw-item-name">
                     {item.name}
