@@ -1,4 +1,4 @@
-import type { Order, OrderStatus } from "./types";
+import type { Order, OrderStatus, PaymentStatus } from "./types";
 
 const peso = (n: number) => `\u20B1${n.toFixed(0)}`;
 
@@ -7,9 +7,27 @@ const STATUSES: OrderStatus[] = ["New", "Preparing", "Ready", "Completed"];
 interface OrdersPanelProps {
   orders: Order[];
   onUpdateStatus: (orderId: number, status: OrderStatus) => void;
+  onUpdatePaymentStatus: (orderId: number, paymentStatus: PaymentStatus, verifiedBy?: string) => void;
+  currentStaffName: string;
 }
 
-function OrdersPanel({ orders, onUpdateStatus }: OrdersPanelProps) {
+function paymentTagClass(status: PaymentStatus) {
+  if (status === "Paid") return "fw-paid-tag";
+  if (status === "Pending verification") return "fw-pending-tag";
+  if (status === "Rejected") return "fw-rejected-tag";
+  return "fw-unpaid-tag";
+}
+
+function formatVerifiedAt(iso: string) {
+  return new Date(iso).toLocaleString([], {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function OrdersPanel({ orders, onUpdateStatus, onUpdatePaymentStatus, currentStaffName }: OrdersPanelProps) {
   if (orders.length === 0) {
     return (
       <div className="fw-dash-empty">
@@ -44,12 +62,50 @@ function OrdersPanel({ orders, onUpdateStatus }: OrdersPanelProps) {
             <p className="fw-order-payment">
               {order.paymentMethod}
               {" \u2014 "}
-              <span
-                className={order.paymentStatus === "Paid" ? "fw-paid-tag" : "fw-unpaid-tag"}
-              >
-                {order.paymentStatus}
-              </span>
+              <span className={paymentTagClass(order.paymentStatus)}>{order.paymentStatus}</span>
             </p>
+            {order.paymentMethod === "GCash" && order.gcashRef && (
+              <p className="fw-order-gcash-ref">GCash ref: {order.gcashRef}</p>
+            )}
+            {order.paymentMethod === "GCash" && order.paymentProofUrl && (
+              <p className="fw-order-gcash-ref">
+                <a href={order.paymentProofUrl} target="_blank" rel="noopener noreferrer">
+                  View payment screenshot
+                </a>
+              </p>
+            )}
+            {order.paymentStatus === "Pending verification" && (
+              <div className="fw-verify-actions">
+                <button
+                  className="fw-btn fw-btn-approve fw-verify-btn"
+                  onClick={() => onUpdatePaymentStatus(order.id, "Paid", currentStaffName)}
+                >
+                  Approve
+                </button>
+                <button
+                  className="fw-btn fw-btn-reject fw-verify-btn"
+                  onClick={() => onUpdatePaymentStatus(order.id, "Rejected", currentStaffName)}
+                >
+                  Reject
+                </button>
+              </div>
+            )}
+            {(order.paymentStatus === "Paid" || order.paymentStatus === "Rejected") &&
+              order.paymentVerifiedBy &&
+              order.paymentVerifiedAt && (
+                <p className="fw-verify-audit">
+                  {order.paymentStatus === "Paid" ? "Approved" : "Rejected"} by{" "}
+                  {order.paymentVerifiedBy} &middot; {formatVerifiedAt(order.paymentVerifiedAt)}
+                </p>
+              )}
+            {order.paymentStatus === "Rejected" && (
+              <button
+                className="fw-btn fw-btn-dark fw-verify-btn"
+                onClick={() => onUpdatePaymentStatus(order.id, "Pending verification")}
+              >
+                Re-open for verification
+              </button>
+            )}
             <ul className="fw-order-items">
               {order.items.map((line) => (
                 <li key={line.menuItemId}>

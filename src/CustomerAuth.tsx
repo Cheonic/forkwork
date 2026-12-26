@@ -1,14 +1,15 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { supabase } from "./supabaseClient";
-import { ShieldIcon, UserPlusIcon } from "./icons";
+import { UserPlusIcon } from "./icons";
 
-type AuthMode = "login" | "register";
+type AuthMode = "login" | "register" | "forgot";
 
 interface CustomerAuthProps {
   onOpenStaffLogin: () => void;
+  onBack?: () => void;
 }
 
-function CustomerAuth({ onOpenStaffLogin }: CustomerAuthProps) {
+function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
   const [mode, setMode] = useState<AuthMode>("login");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -25,6 +26,24 @@ function CustomerAuth({ onOpenStaffLogin }: CustomerAuthProps) {
     setInfo("");
     setPassword("");
     setConfirmPassword("");
+  };
+
+  const submitForgot = async (e: FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setInfo("");
+    setLoading(true);
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: window.location.origin,
+    });
+    setLoading(false);
+    if (resetError) {
+      setError(resetError.message);
+      return;
+    }
+    setInfo(
+      `If ${email.trim()} has an account, we've sent a link to reset the password. Check your inbox (and spam folder).`
+    );
   };
 
   const handleResend = async () => {
@@ -115,28 +134,53 @@ function CustomerAuth({ onOpenStaffLogin }: CustomerAuthProps) {
     setPhone("");
   };
 
+  // Hidden staff/admin entry point: click the logo 3x within 600ms.
+  const logoClicksRef = useRef(0);
+  const logoClickTimerRef = useRef<number | null>(null);
+  const handleLogoClick = () => {
+    logoClicksRef.current += 1;
+    if (logoClicksRef.current >= 3) {
+      logoClicksRef.current = 0;
+      if (logoClickTimerRef.current) window.clearTimeout(logoClickTimerRef.current);
+      onOpenStaffLogin();
+      return;
+    }
+    if (logoClickTimerRef.current) window.clearTimeout(logoClickTimerRef.current);
+    logoClickTimerRef.current = window.setTimeout(() => {
+      logoClicksRef.current = 0;
+    }, 600);
+  };
+
   return (
     <div className="fw-page fw-auth-page">
       <div className="fw-auth-wrap">
         <div className="fw-auth-card">
-          <div className="fw-logo fw-auth-logo">FORKWORK</div>
+          <div className="fw-logo fw-auth-logo" onClick={handleLogoClick}>FORKWORK</div>
 
-          <div className="fw-auth-tabs">
-            <button
-              type="button"
-              className={`fw-auth-tab${mode === "login" ? " fw-auth-tab-active" : ""}`}
-              onClick={() => switchMode("login")}
-            >
-              Log in
+          {onBack && (
+            <button type="button" className="fw-auth-link fw-forgot-back" onClick={onBack}>
+              &larr; Back to menu
             </button>
-            <button
-              type="button"
-              className={`fw-auth-tab${mode === "register" ? " fw-auth-tab-active" : ""}`}
-              onClick={() => switchMode("register")}
-            >
-              Register
-            </button>
-          </div>
+          )}
+
+          {mode !== "forgot" && (
+            <div className="fw-auth-tabs">
+              <button
+                type="button"
+                className={`fw-auth-tab${mode === "login" ? " fw-auth-tab-active" : ""}`}
+                onClick={() => switchMode("login")}
+              >
+                Log in
+              </button>
+              <button
+                type="button"
+                className={`fw-auth-tab${mode === "register" ? " fw-auth-tab-active" : ""}`}
+                onClick={() => switchMode("register")}
+              >
+                Register
+              </button>
+            </div>
+          )}
 
           {mode === "login" ? (
             <form onSubmit={submitLogin}>
@@ -163,6 +207,14 @@ function CustomerAuth({ onOpenStaffLogin }: CustomerAuthProps) {
                 placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
               />
 
+              <button
+                type="button"
+                className="fw-auth-link fw-forgot-link"
+                onClick={() => switchMode("forgot")}
+              >
+                Forgot password?
+              </button>
+
               {error && (
                 <p className="fw-error">
                   {error}{" "}
@@ -177,6 +229,38 @@ function CustomerAuth({ onOpenStaffLogin }: CustomerAuthProps) {
 
               <button type="submit" disabled={loading} className="fw-btn fw-btn-primary fw-full">
                 {loading ? "Logging in\u2026" : "Log in"}
+              </button>
+            </form>
+          ) : mode === "forgot" ? (
+            <form onSubmit={submitForgot}>
+              <p className="fw-login-sub">
+                Enter your account email and we'll send you a link to reset your password.
+              </p>
+
+              <label className="fw-label">Email</label>
+              <input
+                required
+                type="email"
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="fw-input"
+                placeholder="juan@email.com"
+              />
+
+              {error && <p className="fw-error">{error}</p>}
+              {info && <p className="fw-auth-info">{info}</p>}
+
+              <button type="submit" disabled={loading} className="fw-btn fw-btn-primary fw-full">
+                {loading ? "Sending\u2026" : "Send reset link"}
+              </button>
+
+              <button
+                type="button"
+                className="fw-auth-link fw-forgot-back"
+                onClick={() => switchMode("login")}
+              >
+                Back to log in
               </button>
             </form>
           ) : (
@@ -240,11 +324,6 @@ function CustomerAuth({ onOpenStaffLogin }: CustomerAuthProps) {
               </button>
             </form>
           )}
-
-          <button type="button" className="fw-auth-staff-link" onClick={onOpenStaffLogin}>
-            <ShieldIcon size={13} />
-            Staff login instead
-          </button>
         </div>
       </div>
     </div>

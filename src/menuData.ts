@@ -15,6 +15,8 @@ export const MENU: MenuItem[] = [
     name: "Bagnet Bibimbap Bowl",
     desc: "Crispy Ilocos bagnet over sinangag, kimchi, fried egg, gochujang-banana ketchup glaze.",
     price: 165,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 2,
@@ -23,6 +25,8 @@ export const MENU: MenuItem[] = [
     name: "Sisig Burrito Bowl",
     desc: "Sizzling pork sisig, garlic rice, pico de mayo, calamansi crema.",
     price: 150,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 3,
@@ -31,6 +35,8 @@ export const MENU: MenuItem[] = [
     name: "Tocino Katsu Don",
     desc: "Sweet tocino breaded katsu-style, tonkatsu-adobo sauce, sinangag, sesame.",
     price: 140,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 4,
@@ -39,6 +45,8 @@ export const MENU: MenuItem[] = [
     name: "Adobo Ramen",
     desc: "Pork adobo braise reworked as ramen broth, chashu, soft egg, scallions.",
     price: 175,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 5,
@@ -47,6 +55,8 @@ export const MENU: MenuItem[] = [
     name: "Pancit Canton Carbonara",
     desc: "Wok-fried canton noodles finished in a calamansi-parmesan cream.",
     price: 130,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 6,
@@ -55,6 +65,8 @@ export const MENU: MenuItem[] = [
     name: "Sisig Quesadilla",
     desc: "Loaded pork sisig, mozzarella, toasted tortilla, spiced vinegar dip.",
     price: 110,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 7,
@@ -63,6 +75,8 @@ export const MENU: MenuItem[] = [
     name: "Ube Cheese Pandesal",
     desc: "Warm pandesal split and stuffed with ube halaya and cheese.",
     price: 60,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 8,
@@ -71,6 +85,8 @@ export const MENU: MenuItem[] = [
     name: "Kwek-Kwek Nachos",
     desc: "Orange-battered quail eggs over tortilla chips, cheese sauce, sawsawan drizzle.",
     price: 95,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 9,
@@ -79,6 +95,8 @@ export const MENU: MenuItem[] = [
     name: "Calamansi Yakult Soda",
     desc: "Calamansi, yakult, soda, crushed ice.",
     price: 55,
+    inStock: true,
+    lowStock: false,
   },
   {
     id: 10,
@@ -87,5 +105,7 @@ export const MENU: MenuItem[] = [
     name: "Buko Pandan Shake",
     desc: "Young coconut, pandan, cream, gulaman bits.",
     price: 65,
+    inStock: true,
+    lowStock: false,
   },
 ];

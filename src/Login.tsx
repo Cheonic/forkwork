@@ -65,10 +65,6 @@ function Login({ staffUsers, onClose, onLogin }: LoginProps) {
         <button type="submit" className="fw-btn fw-btn-dark fw-full">
           Log in
         </button>
-
-        <p className="fw-login-hint">
-          Demo accounts &mdash; admin / admin123, superadmin / super123
-        </p>
       </form>
     </div>
   );
