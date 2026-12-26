@@ -19,11 +19,13 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
+  const [signupConfirmation, setSignupConfirmation] = useState(false);
 
   const switchMode = (next: AuthMode) => {
     setMode(next);
     setError("");
     setInfo("");
+    setSignupConfirmation(false);
     setPassword("");
     setConfirmPassword("");
   };
@@ -59,7 +61,8 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
     if (resendError) {
       setError(resendError.message);
     } else {
-      setInfo("Confirmation link requested. Check your inbox and spam folder; Supabase may take a moment to deliver it.");
+      setSignupConfirmation(true);
+      setInfo("If this email still needs confirmation, a link should arrive shortly. Check your inbox and spam folder.");
     }
   };
 
@@ -119,9 +122,8 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
 
     if (data.user && !data.session) {
       // Email confirmation is required before a session is issued.
-      setInfo(
-        `Supabase uses a confirmation link (not a numeric code) for this signup. Check ${email.trim()} and its spam folder, then follow the link to finish creating your account.`
-      );
+      setSignupConfirmation(true);
+      setInfo(`If an account can be created with ${email.trim()}, a confirmation link should arrive shortly. Open it to finish signup. No numeric code is used. Check your spam folder too. If you already signed up, log in or use Forgot password.`);
       switchModeKeepEmail();
       return;
     }
@@ -228,16 +230,18 @@ function CustomerAuth({ onOpenStaffLogin, onBack }: CustomerAuthProps) {
                   )}
                 </p>
               )}
-              {info && (
-                <div className="fw-auth-info">
-                  <p>{info}</p>
-                  {info.includes("confirmation link") && (
+              {info && (signupConfirmation ? (
+                <div className="fw-auth-info fw-auth-info-confirmation" role="status">
+                  <span className="fw-auth-info-icon" aria-hidden="true">✉</span>
+                  <div>
+                    <strong>Check your inbox</strong>
+                    <p>{info}</p>
                     <button type="button" className="fw-auth-link" onClick={handleResend} disabled={loading}>
-                      {loading ? "Requesting..." : "Resend confirmation email"}
+                      {loading ? "Requesting..." : "Didn't get it? Resend email"}
                     </button>
-                  )}
+                  </div>
                 </div>
-              )}
+              ) : <div className="fw-auth-info" role="status"><p>{info}</p></div>)}
 
               <button type="submit" disabled={loading} className="fw-btn fw-btn-primary fw-full">
                 {loading ? "Logging in\u2026" : "Log in"}

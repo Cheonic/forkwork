@@ -2500,6 +2500,57 @@ button.fw-brand-lockup { cursor: pointer; }
 
 .fw-page button:focus-visible, .fw-page a:focus-visible { outline: 3px solid #d1763c; outline-offset: 3px; }
 
+.fw-auth-info-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 15px;
+  border: 1px solid rgba(135, 91, 27, .18);
+  border-radius: 14px;
+  background: #fff4d8;
+  line-height: 1.5;
+}
+.fw-auth-info-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; color: #75491c; background: #f5dfaa; font-size: 17px; }
+.fw-auth-info-confirmation strong { display: block; margin: 0 0 3px; font-size: 14px; }
+.fw-auth-info-confirmation p { margin: 0 0 9px; font-size: 12px; }
+.fw-auth-info-confirmation .fw-auth-link { font-size: 12px; }
+
+/* Clickable landing menu cards and item detail dialog */
+.fw-landing-card {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  animation: fw-card-enter 520ms cubic-bezier(.2,.75,.25,1) both;
+}
+.fw-landing-card:focus-visible { outline: 3px solid var(--fw-chili); outline-offset: 4px; }
+.fw-landing-card-hint { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 14px; color: var(--fw-chili); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.fw-landing-card-hint span { transition: transform 180ms ease; }
+.fw-landing-card:hover .fw-landing-card-hint span { transform: translate(2px, -2px); }
+.fw-menu-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(25, 18, 14, .62); backdrop-filter: blur(7px); animation: fw-modal-fade 180ms ease both; }
+.fw-menu-modal { position: relative; width: min(100%, 560px); overflow: hidden; border: 1px solid rgba(36,25,20,.1); border-radius: 24px; background: #fffdf9; box-shadow: 0 28px 90px rgba(0,0,0,.28); animation: fw-modal-pop 260ms cubic-bezier(.2,.8,.2,1) both; }
+.fw-menu-modal-close { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; color: var(--fw-ink); background: rgba(255,253,249,.92); font-size: 27px; line-height: 1; cursor: pointer; }
+.fw-menu-modal-image { display: block; width: 100%; height: clamp(210px, 42vw, 310px); object-fit: cover; }
+.fw-menu-modal-content { padding: clamp(22px, 5vw, 34px); }
+.fw-menu-modal-kicker { color: var(--fw-chili); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.fw-menu-modal-content h2 { margin: 8px 0 10px; font-family: var(--fw-display); font-size: clamp(27px, 5vw, 38px); line-height: 1.05; }
+.fw-menu-modal-content p { margin: 0; color: var(--fw-muted); line-height: 1.65; }
+.fw-menu-modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+.fw-menu-modal-footer strong { color: var(--fw-ink); font-size: 22px; }
+@keyframes fw-card-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fw-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fw-modal-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 480px) {
+  .fw-landing-card-hint { padding: 0 12px 12px; }
+  .fw-menu-modal-footer { align-items: stretch; flex-direction: column; }
+  .fw-menu-modal-footer .fw-btn { width: 100%; }
+}
+
 @media (max-width: 860px) {
   .fw-marketing-hero { padding-block: 58px 68px; }
   .fw-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(250px, 0.78fr); gap: 20px; }

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { CATEGORIES } from "./menuData";
 import { StarIcon } from "./icons";
 import type { Category, MenuItem } from "./types";
@@ -21,6 +21,7 @@ const CATEGORY_ACCENT: Record<Category, string> = {
 };
 
  function Landing({ menuItems, onGetStarted, onOpenStaffLogin }: LandingProps) {
+  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   // A small, varied teaser: a couple of items per category, in stock only.
   const teaser = CATEGORIES.flatMap((c) =>
     (menuItems ?? []).filter((m) => m.cat === c.id && m.inStock).slice(0, 2)
@@ -91,7 +92,14 @@ const CATEGORY_ACCENT: Record<Category, string> = {
 
         <div className="fw-landing-grid">
           {teaser.map((item) => (
-            <div key={item.id} className={`fw-landing-card fw-landing-card-${item.cat}`}>
+            <button
+              key={item.id}
+              type="button"
+              className={`fw-landing-card fw-landing-card-${item.cat}`}
+              onClick={() => setSelectedItem(item)}
+              aria-label={`View details for ${item.name}`}
+              style={{ animationDelay: `${(teaser.indexOf(item) % 8) * 65}ms` }}
+            >
               {item.image ? (
                 <img
                   src={item.image}
@@ -114,9 +122,41 @@ const CATEGORY_ACCENT: Record<Category, string> = {
                   </span>
                 </div>
               </div>
-            </div>
+              <span className="fw-landing-card-hint">View dish <span aria-hidden="true">↗</span></span>
+            </button>
           ))}
         </div>
+
+        {selectedItem && (
+          <div
+            className="fw-menu-modal-backdrop"
+            role="presentation"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setSelectedItem(null);
+            }}
+          >
+            <section className="fw-menu-modal" role="dialog" aria-modal="true" aria-labelledby="fw-menu-modal-title">
+              <button
+                type="button"
+                className="fw-menu-modal-close"
+                onClick={() => setSelectedItem(null)}
+                aria-label="Close menu item details"
+              >
+                ×
+              </button>
+              {selectedItem.image && <img className="fw-menu-modal-image" src={selectedItem.image} alt={selectedItem.name} />}
+              <div className="fw-menu-modal-content">
+                <span className="fw-menu-modal-kicker">{CATEGORIES.find((category) => category.id === selectedItem.cat)?.label}</span>
+                <h2 id="fw-menu-modal-title">{selectedItem.name}</h2>
+                <p>{selectedItem.desc}</p>
+                <div className="fw-menu-modal-footer">
+                  <strong>₱{selectedItem.price}</strong>
+                  <button type="button" className="fw-btn fw-btn-primary" onClick={onGetStarted}>Log in to order</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
 
         <p className="fw-photo-credit">
           Sample food photography via <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a> and <a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a>.
